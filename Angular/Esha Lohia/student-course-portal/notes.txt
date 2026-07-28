@@ -1,0 +1,38 @@
+Angular Project Structure Notes
+
+1. angular.json
+Contains Angular project configuration such as build, serve, assets, styles, and budgets.
+
+2. tsconfig.json
+Main TypeScript configuration file inherited by the application.
+
+3. tsconfig.app.json
+TypeScript configuration specifically for the Angular application source files.
+
+4. package.json
+Contains project dependencies, scripts, and metadata.
+
+5. src/main.ts
+Application entry point that bootstraps the Angular application.
+
+6. src/app/app.config.ts
+Configures providers and routing for standalone Angular applications.
+
+7. src/app/app.ts
+Root component of the Angular application.
+
+8. src/index.html
+Main HTML page where the Angular application is loaded.
+Build Budgets
+
+maximumWarning
+Shows a warning when the bundle size exceeds the specified limit.
+
+maximumError
+Stops the production build if the bundle size exceeds the specified limit.
+9. ng build Output
+
+The compiled Angular application is generated inside:
+dist/student-course-portal
+
+The file main-DDKP3PVU.js contains the compiled application code.

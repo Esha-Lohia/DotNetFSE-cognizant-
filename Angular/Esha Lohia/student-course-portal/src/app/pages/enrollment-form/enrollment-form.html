@@ -1,0 +1,118 @@
+<h2>Student Enrollment Request</h2>
+
+<form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)">
+
+ <div>
+  <label>Student Name:</label><br>
+
+  <input
+    type="text"
+    name="studentName"
+    [(ngModel)]="studentName"
+    required
+    minlength="3"
+    #nameCtrl="ngModel">
+
+  <div *ngIf="nameCtrl.touched && nameCtrl.errors">
+
+    <small *ngIf="nameCtrl.errors['required']">
+      Name is required
+    </small>
+
+    <small *ngIf="nameCtrl.errors['minlength']">
+      Name must be at least 3 characters
+    </small>
+
+  </div>
+</div>
+
+  <br>
+
+  <div>
+  <label>Student Email:</label><br>
+
+  <input
+    type="email"
+    name="studentEmail"
+    [(ngModel)]="studentEmail"
+    required
+    email
+    #emailCtrl="ngModel">
+
+  <div *ngIf="emailCtrl.touched && emailCtrl.errors">
+
+    <small *ngIf="emailCtrl.errors['required']">
+      Email is required
+    </small>
+
+    <small *ngIf="emailCtrl.errors['email']">
+      Enter a valid email
+    </small>
+
+  </div>
+</div>
+
+  <br>
+
+<div>
+  <label>Course ID:</label><br>
+
+  <input
+    type="number"
+    name="courseId"
+    [(ngModel)]="courseId"
+    required
+    #courseCtrl="ngModel">
+
+  <div *ngIf="courseCtrl.touched && courseCtrl.errors">
+    <small>Course ID is required</small>
+  </div>
+</div>
+
+  <br>
+
+  <div>
+    <label>Preferred Semester:</label><br>
+    <select
+      name="preferredSemester"
+      [(ngModel)]="preferredSemester"
+      required
+      #semesterCtrl="ngModel">
+
+      <option value="">Select Semester</option>
+      <option value="Odd">Odd</option>
+      <option value="Even">Even</option>
+
+    </select>
+  </div>
+
+  <br>
+
+  <div>
+    <label>
+      <input
+        type="checkbox"
+        name="agreeToTerms"
+        [(ngModel)]="agreeToTerms"
+        required
+        #termsCtrl="ngModel">
+
+      I agree to the Terms and Conditions
+    </label>
+  </div>
+
+  <br>
+
+  <button type="submit" [disabled]="enrollForm.invalid">
+    Submit
+  </button>
+  <button
+  type="button"
+  (click)="enrollForm.resetForm(); submitted=false;">
+  Reset
+</button>
+  <p *ngIf="submitted" style="color:green;">
+  Enrollment request submitted successfully!
+</p>
+
+</form>

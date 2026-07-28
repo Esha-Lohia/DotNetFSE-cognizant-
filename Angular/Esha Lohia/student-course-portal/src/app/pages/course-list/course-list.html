@@ -1,0 +1,16 @@
+<h2>Available Courses</h2>
+
+<p>Loading value = {{ isLoading }}</p>
+
+<p *ngIf="isLoading">Loading courses...</p>
+
+<div *ngIf="!isLoading">
+  <h3>Now showing courses</h3>
+
+<app-course-card
+  *ngFor="let c of courses; trackBy: trackByCourseId"
+  [course]="c"
+  appHighlight="lightblue"
+  (enrollRequested)="onEnroll($event)">
+</app-course-card>
+</div>
